@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NYC Taxi Mobility Explorer – Map View</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- D3 v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <h1 class="title">NYC Taxi Mobility Explorer – Map View</h1>
+
+    <div class="layout">
+      <div class="controls-card">
+        <div class="controls-title">Time Filters</div>
+
+        <div class="row">
+          <div class="label">Hour</div>
+
+          <div class="select-wrap">
+            <select id="dowSelect"></select>
+          </div>
+
+          <div class="select-wrap">
+            <select id="monthSelect"></select>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <input id="hourSlider" type="range" min="0" max="23" step="1" value="10" />
+          <div class="slider-labels">
+            <span>0</span>
+            <span id="hourValue">10</span>
+            <span>23</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="viz-wrap">
+        <div class="map-annotation">Pickup hotspots</div>
+
+        <svg id="mapSvg"></svg>
+
+        <div class="info-card" id="infoCard">
+          <div class="zone-name" id="zoneName">Hover a zone</div>
+          <div class="metric"><span>Total Trips</span><span id="tripsVal">—</span></div>
+          <div class="metric"><span>Avg Distance</span><span id="distVal">—</span></div>
+          <div class="metric"><span>Avg Fare &amp; Tip</span><span id="fareVal">—</span></div>
+        </div>
+
+        <div class="tooltip" id="tooltip" style="opacity:0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
